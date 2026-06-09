@@ -1,0 +1,115 @@
+# swarmclaim-os .gitignore
+# Karim keep adding stuff to this pls — last updated manually by me at like 2am
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+
+# venv / virtualenv
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# mypy / type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# jupyter notebooks (Priya uses these, do NOT delete)
+.ipynb_checkpoints/
+
+# satellite imagery cache — these get MASSIVE, do not commit
+# CR-2291: switched to S3 for this, cache can be local only
+imagery_cache/
+*.tif
+*.tiff
+*.geotiff
+*.h5
+*.hdf5
+sentinel_tiles/
+modis_raw/
+planet_downloads/
+ndvi_snapshots/
+
+# locust density model outputs (also huge, also don't commit)
+model_outputs/
+swarm_predictions/
+*.pkl
+*.joblib
+*.onnx
+# nie wiem dlaczego te pliki są tak duże ale nie commitujemy ich
+
+# secrets — god I keep almost pushing this stuff
+# TODO: rotate the stripe key, I think it leaked in branch feature/payment-v2
+secrets.json
+secrets.local.json
+*.secret
+.secrets/
+config.local.py
+config.prod.py
+credentials.json
+service_account.json
+*_credentials.json
+*.pem
+*.key
+*.p12
+# the FAO api key is in here too, don't ask
+local_keys.py
+
+# logs
+*.log
+logs/
+swarmclaim_debug.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# editor stuff
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# misc local dev stuff I keep forgetting about
+scratch/
+tmp/
+temp/
+.scratch/
+local_test_data/
+# пока не трогай это — Selin's test fixtures for JIRA-8827
